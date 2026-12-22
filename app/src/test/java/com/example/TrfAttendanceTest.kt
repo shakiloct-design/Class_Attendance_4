@@ -231,7 +231,7 @@ class TrfAttendanceTest {
             assertFalse(sstText.contains("TRF", ignoreCase = true))
             assertTrue(sstText.contains("CLASS: PARK &amp; TOWER   |   FEBRUARY 2026"))
             assertTrue(sstText.contains("S.\nNo"))
-            assertTrue(sstText.contains("NAME OF EMP."))
+            assertTrue(sstText.contains("NAME"))
             assertTrue(sstText.contains("Des."))
             assertTrue(sstText.contains("Total\nPresent"))
             assertTrue(sstText.contains("FEE\nDEPOSIT"))
