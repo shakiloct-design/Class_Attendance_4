@@ -1,0 +1,6 @@
+{
+  "name": "School Attendance",
+  "description": "Offline class attendance tracker and Excel export with WhatsApp sharing for School Attendance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

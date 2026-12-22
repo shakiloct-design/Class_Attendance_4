@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name">School Attendance</string>
+    <string name="company_name">School Attendance</string>
+    <string name="company_short">School Attendance</string>
+    <string name="home_subtitle">Offline Class Attendance &amp; Excel Export</string>
+
+    <!-- Main 5 Options -->
+    <string name="option_add_site">Add Class</string>
+    <string name="option_add_site_desc">Add, edit &amp; view classes</string>
+    <string name="option_add_designation">Add Designation</string>
+    <string name="option_add_designation_desc"></string>
+    <string name="option_add_employee">Add Student</string>
+    <string name="option_add_employee_desc">Assign student to a class</string>
+    <string name="option_mark_attendance">Mark Attendance</string>
+    <string name="option_mark_attendance_desc"></string>
+    <string name="option_export_excel">Export Excel</string>
+    <string name="option_export_excel_desc">Generate XLSX &amp; share on WhatsApp</string>
+
+    <!-- Common -->
+    <string name="action_save">Save</string>
+    <string name="action_update">Update</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_clear">Blank</string>
+
+    <!-- Classes -->
+    <string name="site_name_label">Class Name</string>
+    <string name="site_name_hint">e.g. Class 10-A</string>
+    <string name="add_site_button">Add Class</string>
+    <string name="edit_site_title">Edit Class Name</string>
+    <string name="existing_sites_title">Existing Classes</string>
+    <string name="no_sites_message">No classes added yet. Enter a class name above to get started.</string>
+    <string name="error_site_empty">Please enter a class name.</string>
+    <string name="error_site_duplicate">This class name already exists.</string>
+
+    <!-- Designations -->
+    <string name="designation_name_label">Designation Name</string>
+    <string name="designation_name_hint">e.g. HM, Supervisor, HK Boy</string>
+    <string name="add_designation_button">Add Designation</string>
+    <string name="edit_designation_title">Edit Designation</string>
+    <string name="existing_designations_title">Existing Designations</string>
+    <string name="no_designations_message">No designations added yet.</string>
+    <string name="error_designation_empty">Please enter a designation name.</string>
+    <string name="error_designation_duplicate">This designation already exists.</string>
+
+    <!-- Students -->
+    <string name="select_site_label">Select Class</string>
+    <string name="select_designation_label">Select Designation</string>
+    <string name="employee_name_label">Student Name</string>
+    <string name="employee_name_hint">e.g. Rakesh Kumar</string>
+    <string name="save_employee_button">Save Student</string>
+    <string name="edit_employee_title">Edit Student</string>
+    <string name="existing_employees_title">Saved Students</string>
+    <string name="filter_all_sites">All Classes</string>
+    <string name="no_employees_message">No students found. Select a class, enter name, choose designation and tap Save.</string>
+    <string name="prereq_sites_missing">Please add at least one Class first.</string>
+    <string name="prereq_designations_missing">Please add at least one Designation first.</string>
+    <string name="error_employee_empty">Please enter student name.</string>
+    <string name="error_site_required">Please select a class.</string>
+    <string name="error_designation_required">Please select a designation.</string>
+
+    <!-- Attendance -->
+    <string name="select_employee_label">Select Student/Staff</string>
+    <string name="select_month_label">Month</string>
+    <string name="select_year_label">Year</string>
+    <string name="clear_all_blank_button">All Blank</string>
+    <string name="fill_all_button">Fill All</string>
+    <string name="fill_1_to_15_button">1 to 15</string>
+    <string name="fill_16_to_31_button">16 to 31</string>
+    <string name="advance_label">Fee Deposit (₹)</string>
+    <string name="advance_hint">Enter amount (optional)</string>
+    <string name="save_attendance_button">Save Attendance</string>
+    <string name="status_saved_record">Saved</string>
+    <string name="status_unsaved_changes">Unsaved changes</string>
+    <string name="duty_days_label">Total Present</string>
+    <string name="invalid_date_label">Invalid</string>
+    <string name="unsaved_dialog_title">Unsaved Changes</string>
+    <string name="unsaved_dialog_message">You have unsaved attendance changes. Save before continuing?</string>
+    <string name="edit_day_title">Day %1$d Attendance</string>
+    <string name="custom_hours_label">Custom Entry</string>
+    <string name="prev_day">Prev Day</string>
+    <string name="next_day">Next Day</string>
+    <string name="no_employees_for_site">No students added for this class yet.</string>
+
+    <!-- Export -->
+    <string name="export_excel_button">Export Excel &amp; Share</string>
+    <string name="export_file_name_label">File Name</string>
+    <string name="export_preview_title">Sheet Preview</string>
+    <string name="export_share_chooser_title">Share Excel File (WhatsApp)</string>
+    <string name="export_error_no_site">Please select a class first.</string>
+    <string name="export_error_no_employees">This class has no students to export yet.</string>
+    <string name="export_share_text">Attendance sheet for %1$s — %2$s %3$d (%4$s)</string>
+    <string name="export_no_share_app">No app found to share the Excel file.</string>
+    <string name="export_legend_sunday">Grey date headers indicate Sundays. Total Present counts P = 1, H = 0.5.</string>
+</resources>
