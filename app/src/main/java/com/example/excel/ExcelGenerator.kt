@@ -121,7 +121,7 @@ object ExcelGenerator {
         // Column widths matching reference image proportions
         sb.append("<cols>")
         sb.append("""<col min="1" max="1" width="6.2" customWidth="1"/>""")     // S. No
-        sb.append("""<col min="2" max="2" width="24.5" customWidth="1"/>""")    // NAME OF EMP.
+        sb.append("""<col min="2" max="2" width="24.5" customWidth="1"/>""")    // NAME 
         sb.append("""<col min="3" max="3" width="15.0" customWidth="1"/>""")    // Des.
         sb.append("""<col min="4" max="34" width="4.8" customWidth="1"/>""")    // 1..31
         sb.append("""<col min="35" max="35" width="9.8" customWidth="1"/>""")   // Duty Days
@@ -146,7 +146,7 @@ object ExcelGenerator {
         // Row 4: Table Column Headers (exact match to reference image)
         sb.append("""<row r="$ROW_HEADER" ht="34" customHeight="1">""")
         appendStringCell(sb, colRef(COL_S_NO, ROW_HEADER), sst.add("S.\nNo"), style = 3)
-        appendStringCell(sb, colRef(COL_NAME, ROW_HEADER), sst.add("NAME OF EMP."), style = 3)
+        appendStringCell(sb, colRef(COL_NAME, ROW_HEADER), sst.add("NAME"), style = 3)
         appendStringCell(sb, colRef(COL_DES, ROW_HEADER), sst.add("Des."), style = 3)
 
         for (day in 1..31) {
@@ -170,7 +170,7 @@ object ExcelGenerator {
 
             // S. No
             appendNumericCell(sb, colRef(COL_S_NO, r), row.serialNo.toString(), style = 7)
-            // NAME OF EMP.
+            // NAME 
             appendStringCell(sb, colRef(COL_NAME, r), sst.add(row.employeeName), style = 6)
             // Des. (short form STU / MON / HB / HG)
             appendStringCell(sb, colRef(COL_DES, r), sst.add(row.designation), style = 7)
