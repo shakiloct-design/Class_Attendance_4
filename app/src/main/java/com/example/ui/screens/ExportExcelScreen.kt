@@ -375,7 +375,7 @@ private fun ExcelPreviewTable(
         // Header Row matching reference image
         Row(modifier = Modifier.height(34.dp)) {
             PreviewCell("S.\nNo", wSNo, headerGrey, borderColor, textColor, bold = true)
-            PreviewCell("NAME OF EMP.", wName, headerGrey, borderColor, textColor, bold = true)
+            PreviewCell("NAME", wName, headerGrey, borderColor, textColor, bold = true)
             PreviewCell("Des.", wDes, headerGrey, borderColor, textColor, bold = true)
             for (d in 1..31) {
                 val isSun = CalendarUtils.isSunday(year, month, d)
