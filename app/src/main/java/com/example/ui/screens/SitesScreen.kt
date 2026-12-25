@@ -67,6 +67,11 @@ fun SitesScreen(
     var editingSite by remember { mutableStateOf<SiteWithCount?>(null) }
     var editText by remember { mutableStateOf("") }
 
+    // Keep the entry readable while preventing spaces/symbols or long arbitrary names.
+    fun classInput(value: String) = value.uppercase().filter {
+        it.isDigit() || it == '-' || it in 'A'..'Z'
+    }.take(4)
+
     val submitNewSite = {
         onAddSite(newSiteName) {
             newSiteName = ""
@@ -110,7 +115,7 @@ fun SitesScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         OutlinedTextField(
                             value = newSiteName,
-                            onValueChange = { newSiteName = it },
+                            onValueChange = { newSiteName = classInput(it) },
                             label = { Text(stringResource(R.string.site_name_label)) },
                             placeholder = { Text(stringResource(R.string.site_name_hint)) },
                             singleLine = true,
@@ -240,7 +245,7 @@ fun SitesScreen(
             text = {
                 OutlinedTextField(
                     value = editText,
-                    onValueChange = { editText = it },
+                    onValueChange = { editText = classInput(it) },
                     label = { Text(stringResource(R.string.site_name_label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(

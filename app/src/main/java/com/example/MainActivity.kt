@@ -9,12 +9,14 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
@@ -27,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -36,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -50,6 +54,7 @@ import com.example.ui.screens.MarkAttendanceScreen
 import com.example.ui.screens.SitesScreen
 import com.example.ui.theme.ActionEmerald
 import com.example.ui.theme.TRFAttendanceTheme
+import com.example.util.DeviceBinding
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,11 +62,41 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TRFAttendanceTheme {
-                val vm: AttendanceViewModel = viewModel(
-                    factory = AttendanceViewModel.Factory(application)
-                )
-                TrfAttendanceApp(viewModel = vm)
+                if (DeviceBinding.isThisDeviceActivated(this)) {
+                    val vm: AttendanceViewModel = viewModel(
+                        factory = AttendanceViewModel.Factory(application)
+                    )
+                    TrfAttendanceApp(viewModel = vm)
+                } else {
+                    DeviceNotActivatedScreen(DeviceBinding.activationCode(this))
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun DeviceNotActivatedScreen(activationCode: String) {
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text("This app is locked to another device.", style = MaterialTheme.typography.titleLarge)
+            Text(
+                "Send this activation code to the app owner to prepare this phone's APK.",
+                modifier = Modifier.padding(top = 12.dp),
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Text(
+                activationCode,
+                modifier = Modifier.padding(top = 16.dp),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary
+            )
         }
     }
 }

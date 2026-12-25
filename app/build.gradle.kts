@@ -43,7 +43,8 @@ android {
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
@@ -62,6 +63,16 @@ android {
   buildFeatures {
     compose = true
     buildConfig = true
+  }
+
+  // Set only in GitHub Actions secrets for the final, device-specific APK.
+  // Leave blank for the first provisioning APK, which displays its activation code.
+  defaultConfig {
+    buildConfigField(
+      "String",
+      "DEVICE_BINDING_HASH",
+      "\"${System.getenv("DEVICE_BINDING_HASH") ?: ""}\""
+    )
   }
   testOptions { unitTests { isIncludeAndroidResources = true } }
   dependenciesInfo {

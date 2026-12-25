@@ -203,8 +203,8 @@ fun MarkAttendanceScreen(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        modifier = Modifier.padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         TrfDropdownField(
                             label = "1. ${stringResource(R.string.select_site_label)}",
@@ -278,7 +278,7 @@ fun MarkAttendanceScreen(
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             TrfDropdownField(
                                 label = stringResource(R.string.select_month_label),
@@ -290,7 +290,7 @@ fun MarkAttendanceScreen(
                                         guardedAction { onSelectMonthYear(m, state.selectedYear) }
                                     }
                                 },
-                                modifier = Modifier.weight(1.35f),
+                                modifier = Modifier.weight(1.2f),
                                 testTag = "attendance_month_dropdown"
                             )
                             TrfDropdownField(
@@ -423,7 +423,7 @@ fun MarkAttendanceScreen(
                     color = MaterialTheme.colorScheme.surface,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
+                    Column(modifier = Modifier.padding(6.dp)) {
                         // 2x2 Quick Bulk Actions
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(
@@ -526,7 +526,7 @@ fun MarkAttendanceScreen(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
 
                         // Weekday Header Row (Sunday highlighted grey like Excel)
                         Row(
@@ -542,7 +542,7 @@ fun MarkAttendanceScreen(
                                             color = if (isSun) SundayTint else MaterialTheme.colorScheme.surfaceVariant,
                                             shape = RoundedCornerShape(6.dp)
                                         )
-                                        .padding(vertical = 6.dp),
+                                        .padding(vertical = 4.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
@@ -561,14 +561,14 @@ fun MarkAttendanceScreen(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(6.dp))
+                        Spacer(modifier = Modifier.height(4.dp))
 
                         // Week Rows
-                        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             weeks.forEach { week ->
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(3.dp)
                                 ) {
                                     week.forEachIndexed { colIdx, dayNumber ->
                                         if (dayNumber == null) {
@@ -576,7 +576,7 @@ fun MarkAttendanceScreen(
                                             Box(
                                                 modifier = Modifier
                                                     .weight(1f)
-                                                    .height(54.dp)
+                                                    .height(64.dp)
                                                     .background(
                                                         color = MaterialTheme.colorScheme.background.copy(alpha = 0.6f),
                                                         shape = RoundedCornerShape(8.dp)
@@ -623,13 +623,13 @@ fun MarkAttendanceScreen(
                         color = MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                     ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
+                        Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
                             Text(
                                 text = stringResource(R.string.advance_label),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
                             OutlinedTextField(
                                 value = state.advanceAmount,
                                 onValueChange = onUpdateAdvance,
@@ -808,7 +808,7 @@ private fun DayCell(
 
     Box(
         modifier = modifier
-            .height(54.dp)
+            .height(64.dp)
             .clip(RoundedCornerShape(8.dp))
             .background(bgColor)
             .border(
@@ -1038,7 +1038,7 @@ private fun PresetButton(
 ) {
     Surface(
         modifier = modifier
-            .height(64.dp)
+            .height(54.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(12.dp),

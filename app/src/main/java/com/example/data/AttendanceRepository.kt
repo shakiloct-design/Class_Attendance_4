@@ -20,6 +20,18 @@ class AttendanceRepository(
     private val employeeDao: EmployeeDao,
     private val attendanceDao: AttendanceDao
 ) {
+    private val classNamePattern = Regex("^(?:[1-9]|1[0-2])-[A-Z]$")
+
+    /** Classes are intentionally limited to the school format 1-A through 12-Z. */
+    private fun normaliseAndValidateClassName(name: String): Result<String> {
+        val formatted = name.trim().uppercase()
+        return if (classNamePattern.matches(formatted)) {
+            Result.success(formatted)
+        } else {
+            Result.failure(IllegalArgumentException("Use class format like 5-A, 7-B or 12-E."))
+        }
+    }
+
     val sitesWithCounts: Flow<List<SiteWithCount>> = siteDao.observeSitesWithCounts()
     val allSites: Flow<List<SiteEntity>> = siteDao.observeAllSites()
     val designationsWithCounts: Flow<List<DesignationWithCount>> =
@@ -45,8 +57,9 @@ class AttendanceRepository(
     }
 
     suspend fun addSite(name: String): SaveResult {
-        val trimmed = name.trim()
-        if (trimmed.isEmpty()) return SaveResult.Error("Please enter a class name.")
+        val trimmed = normaliseAndValidateClassName(name).getOrElse {
+            return SaveResult.Error(it.message ?: "Use class format like 5-A, 7-B or 12-E.")
+        }
         if (siteDao.findByName(trimmed) != null) {
             return SaveResult.Error("This class name already exists.")
         }
@@ -55,8 +68,9 @@ class AttendanceRepository(
     }
 
     suspend fun updateSite(id: Long, newName: String): SaveResult {
-        val trimmed = newName.trim()
-        if (trimmed.isEmpty()) return SaveResult.Error("Please enter a class name.")
+        val trimmed = normaliseAndValidateClassName(newName).getOrElse {
+            return SaveResult.Error(it.message ?: "Use class format like 5-A, 7-B or 12-E.")
+        }
         val duplicate = siteDao.findByName(trimmed)
         if (duplicate != null && duplicate.id != id) {
             return SaveResult.Error("This class name already exists.")

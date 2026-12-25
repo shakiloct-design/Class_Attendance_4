@@ -28,7 +28,7 @@
 
     <!-- Classes -->
     <string name="site_name_label">Class Name</string>
-    <string name="site_name_hint">e.g. Class 10-A</string>
+    <string name="site_name_hint">Only 1-A to 12-Z (e.g. 10-A)</string>
     <string name="add_site_button">Add Class</string>
     <string name="edit_site_title">Edit Class Name</string>
     <string name="existing_sites_title">Existing Classes</string>
