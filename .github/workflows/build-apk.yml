@@ -40,6 +40,7 @@ jobs:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           DEVICE_BINDING_HASH: ${{ secrets.DEVICE_BINDING_HASH }}
+          VERSION_CODE: ${{ github.run_number }}
         run: ./gradlew assembleRelease
 
       - name: Upload release APK
