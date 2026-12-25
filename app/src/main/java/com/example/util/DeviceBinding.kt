@@ -22,7 +22,9 @@ object DeviceBinding {
     }
 
     fun isThisDeviceActivated(context: Context): Boolean {
-        val expected = BuildConfig.DEVICE_BINDING_HASH.trim()
+        val expected = BuildConfig.DEVICE_BINDING_HASH
+    .lowercase()
+    .filter { it in '0'..'9' || it in 'a'..'f' }
         return expected.isNotEmpty() && MessageDigest.isEqual(
             expected.encodeToByteArray(),
             activationCode(context).encodeToByteArray()
