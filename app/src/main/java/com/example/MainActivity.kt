@@ -28,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Snackbar
@@ -39,9 +40,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -77,6 +82,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun DeviceNotActivatedScreen(activationCode: String) {
+    val clipboardManager = LocalClipboardManager.current
+    var codeCopied by remember { mutableStateOf(false) }
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             modifier = Modifier
@@ -97,6 +104,15 @@ private fun DeviceNotActivatedScreen(activationCode: String) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary
             )
+            Button(
+                onClick = {
+                    clipboardManager.setText(AnnotatedString(activationCode))
+                    codeCopied = true
+                },
+                modifier = Modifier.padding(top = 16.dp)
+            ) {
+                Text(if (codeCopied) "Activation code copied" else "Copy activation code")
+            }
         }
     }
 }
